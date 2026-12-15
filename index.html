@@ -34,7 +34,7 @@
     if (!groups.has(name)) groups.set(name, []);
     groups.get(name).push(text);
   }
-  document.getElementById('memory-count').textContent = '当前智能体 · 共 ' + records.length + ' 条';
+  document.getElementById('memory-count').textContent = '所有智能体共享 · 共 ' + records.length + ' 条';
   const list = document.getElementById('memory-groups');
   for (const [name, entries] of groups) {
     const section = document.createElement('section');
