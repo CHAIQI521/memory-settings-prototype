@@ -5,25 +5,49 @@
 <aside><div class="brand"><em>✦</em> 智能询报价工作台 <span>⇤</span></div><div class="muted">⊞　智能体选择</div><div class="seg"><b>自动匹配</b><span>自主选择</span></div><button class="blue" disabled>＋ 新对话</button><div class="muted">⊞　功能导航 <span style="float:right">⌄</span></div><nav><div><i style="color:#218aff">◷</i>定时任务</div><div><i style="color:#58bd22">↶</i>执行历史</div><div><i style="color:#9754ff">▱</i>文件管理</div><div><i style="color:#0bbbc5">♢</i>连接器</div><div><i style="color:#ff9300">⚙</i>系统设置</div></nav><div class="muted">◴　历史对话</div><div class="search">⚲　搜索对话...</div><small>暂无历史对话</small><div class="account"><i>♙</i><div><b>智能询报价</b><div class="muted">管理员</div></div><span style="margin-left:auto">⇥</span></div></aside>
 <main><div class="top"><strong>下单智能体</strong><div class="tools"><i data-lucide="settings"></i><i data-lucide="moon"></i></div></div><h2><i data-lucide="settings"></i>系统设置</h2>
 <section class="panel model"><div class="panel-head"><h3>AI 模型配置</h3><button type="button" class="blue" disabled>保 存</button></div><div class="panel-body"><div class="row"><span>API Key</span><span class="model-value">••••••••••••••••••••••••</span></div><div class="row"><span>默认模型</span><span class="model-value">Deepseek/deepseek-v4-pro ⌄</span></div></div></section>
-<section class="panel"><div class="panel-head"><div><h3>记忆策略配置<span class="badge">全局生效</span></h3><div class="hint">统一管理用户偏好的自动记录与长期沉淀</div></div><button type="button" class="blue" id="mem-save">保 存</button></div><div class="panel-body"><div class="row"><div><label for="mem-enabled">启用记忆功能</label><div class="hint">开启后，平台可记录和使用用户偏好。关闭不会删除已有记忆。</div></div><input id="mem-enabled" class="switch" type="checkbox" role="switch" checked></div><div class="row" id="auto-row"><div><label for="mem-auto">自动记录用户偏好</label><div class="hint">从已接入记忆流程的对话和任务交互中自动提取用户偏好。</div></div><input id="mem-auto" class="switch" type="checkbox" role="switch" checked></div><div class="row field-row" id="fields-row"><div id="fields-label">允许记录的偏好信息<div class="hint">仅自动提取所选信息，取消选择不会删除已有记忆。</div></div><div class="checks" role="group" aria-labelledby="fields-label"><label><input type="checkbox" value="displayName" checked>称呼</label><label><input type="checkbox" value="role" checked>角色</label><label><input type="checkbox" value="department" checked>部门</label><label><input type="checkbox" value="company" checked>公司</label><label><input type="checkbox" value="preferredBrand" checked>关注品牌</label><label><input type="checkbox" value="preferredCategory" checked>关注类别</label><label><input type="checkbox" value="preferredLanguage" checked>偏好语言</label><div class="other"><label><input type="checkbox" value="remember" checked>其他记忆</label><div id="type-box"><input id="type-text" aria-label="自定义记忆类型" placeholder="输入类型"><button id="type-cancel" aria-label="取消修改">×</button><button id="type-ok" aria-label="确认类型">✓</button></div></div></div></div><section style="padding:22px 0"><div class="row" style="padding-top:0"><div><h3>管理记忆</h3><div class="hint">查看当前记忆，添加需要记住的信息，或清空记录。</div></div><div style="display:flex;gap:8px"><button id="clear" class="minor">清空</button><button id="add" class="blue">添加记忆</button></div></div><div id="records" aria-live="polite"></div></section><dialog id="editor"><form method="dialog"><h3 id="dt"></h3><p id="desc"></p><textarea id="memo" aria-label="记忆内容" maxlength="1000" rows="4"></textarea><div style="text-align:right;margin-top:16px"><button value="cancel" class="minor">取消</button> <button id="ok" value="ok" class="blue">确认</button></div></form></dialog></div><div class="foot"><div class="status" id="mem-status" aria-live="polite"></div></div></section></main>
-<script>
-(()=>{const root=document.getElementById('memory-prototype');const master=root.querySelector('#mem-enabled'),auto=root.querySelector('#mem-auto'),fields=[...root.querySelectorAll('.checks input[type=checkbox]')],status=root.querySelector('#mem-status');function update(){auto.disabled=!master.checked;fields.forEach(x=>x.disabled=!master.checked||!auto.checked);root.querySelector('#auto-row').classList.toggle('disabled',!master.checked);root.querySelector('#fields-row').classList.toggle('disabled',!master.checked||!auto.checked)}root.querySelectorAll('input').forEach(x=>x.addEventListener('change',()=>{update();status.classList.remove('error');status.textContent='有未保存的修改'}));root.querySelector('#mem-save').addEventListener('click',()=>{if(master.checked&&auto.checked&&!fields.some(x=>x.checked)){status.classList.add('error');status.textContent='请至少选择一种允许记录的信息。';return}status.classList.remove('error');status.textContent='配置已保存（原型演示，未连接后台）';});update();})();
-</script>
-</div>
+<section class="panel" aria-labelledby="user-memory-title">
+<header class="panel-head"><h3 id="user-memory-title">用户记忆</h3><small id="memory-count" style="color:#788397"></small></header>
+<div class="panel-body" id="memory-groups"></div>
+</section></main></div>
+<style>
+#memory-groups section{padding:18px 0;border-bottom:1px solid #e8edf4}
+#memory-groups section:last-child{border:0}
+#memory-groups h4{font-size:14px;margin:0 0 6px}
+#memory-groups p{margin:4px 0;color:#526077;white-space:pre-wrap;overflow-wrap:anywhere}
+</style>
 <script>
 (()=>{
- const el=id=>document.getElementById(id), dialog=el('editor'), editor=el('memo'), group=document.createElement('select'), groupLabel=document.createElement('label');
- groupLabel.textContent='记忆类型';groupLabel.append(group);editor.before(groupLabel);
- let records=[{type:'关注品牌',text:'询价时优先查看西门子和施耐德。'},{type:'报价习惯',text:'比较报价时，优先查看有现货的供应商。'}];
- const key='light-memory-groups-v2';
- try{const saved=JSON.parse(localStorage.getItem(key)),previous=JSON.parse(localStorage.getItem('light-memory-demo-v1'));if(Array.isArray(saved))records=saved;else if(Array.isArray(previous))records=previous.map(text=>({type:'其他记忆',text}));}catch{}
- let action,index;
- function button(title,fn){const b=document.createElement('button');b.textContent=title;b.className='record-action';b.onclick=fn;return b}
- function render(){const list=el('records');list.replaceChildren();const count=document.createElement('small');count.textContent='当前智能体 · 共 '+records.length+' 条';list.append(count);
- for(const type of new Set(records.map(x=>x.type))){const h=document.createElement('h4');h.textContent=type;list.append(h);records.forEach((item,i)=>{if(item.type!==type)return;const row=document.createElement('div'),body=document.createElement('span');row.className='memory-line';body.textContent=item.text;row.append(body,button('编辑',()=>open('edit',i)),button('删除',()=>open('delete',i)));list.append(row)})}
- if(!records.length)list.append(document.createElement('p')).textContent='暂无记忆';el('clear').disabled=!records.length}
- function open(mode,i){action=mode;index=i;const writing=['add','edit'].includes(mode);dialog.returnValue='';el('dt').textContent={add:'添加记忆',edit:'编辑记忆',delete:'删除这条记忆？',clear:'清空当前记忆？'}[mode];el('desc').textContent=writing?'选择类型并填写记忆内容。':mode==='delete'?records[i].text:'清空后无法恢复。';group.replaceChildren();const custom=document.querySelector('[value=remember]').checked?el('type-text').value.trim():'';for(const t of new Set(['称呼','角色','部门','公司','关注品牌','关注类别','偏好语言',custom||'其他记忆',...records.map(x=>x.type)]))group.add(new Option(t,t));group.value=mode==='edit'?records[i].type:custom||'其他记忆';groupLabel.hidden=editor.hidden=!writing;editor.value=mode==='edit'?records[i].text:'';el('ok').disabled=writing&&!editor.value.trim();dialog.showModal();if(writing)editor.focus()}
- editor.oninput=()=>el('ok').disabled=!editor.value.trim();el('add').onclick=()=>open('add');el('clear').onclick=()=>open('clear');
- dialog.onclose=()=>{if(dialog.returnValue!=='ok')return;if(action==='clear')records=[];else if(action==='delete')records.splice(index,1);else{const item={type:group.value,text:editor.value.trim()};if(!item.text)return;if(action==='edit')records[index]=item;else records.push(item)}try{localStorage.setItem(key,JSON.stringify(records))}catch{}render()};render()
-})();</script><script>
-(()=>{const r=document.querySelector('#memory-prototype'),toggle=r.querySelector('[value=remember]'),box=r.querySelector('#type-box'),input=r.querySelector('#type-text'),key='light-memory-custom-type';let confirmed=localStorage.getItem(key)||'';input.value=confirmed;function sync(){box.hidden=!toggle.checked;for(const item of box.children)item.disabled=toggle.disabled}function accept(){confirmed=input.value.trim();input.value=confirmed;localStorage.setItem(key,confirmed);input.blur()}function cancel(){input.value=confirmed;input.blur()}r.addEventListener('change',sync);r.querySelector('#type-ok').onclick=accept;r.querySelector('#type-cancel').onclick=cancel;input.onkeydown=e=>{if(e.key==='Enter')accept();if(e.key==='Escape')cancel()};r.querySelector('#mem-save').addEventListener('click',()=>{if(!toggle.disabled&&toggle.checked)accept()});sync()})();</script></html>
+  let records = [
+    {type:'关注品牌',text:'询价时优先查看西门子和施耐德。'},
+    {type:'报价习惯',text:'比较报价时，优先查看有现货的供应商。'}
+  ];
+  try {
+    const saved = JSON.parse(localStorage.getItem('light-memory-groups-v2'));
+    const legacy = JSON.parse(localStorage.getItem('light-memory-demo-v1'));
+    if (Array.isArray(saved)) records = saved;
+    else if (Array.isArray(legacy)) records = legacy.map(text => ({type:'其他记忆',text}));
+  } catch {}
+  const groups = new Map();
+  records = records.filter(item => item && typeof item.text === 'string' && item.text.trim());
+  for (const {type,text} of records) {
+    const name = type || '其他记忆';
+    if (!groups.has(name)) groups.set(name, []);
+    groups.get(name).push(text);
+  }
+  document.getElementById('memory-count').textContent = '当前智能体 · 共 ' + records.length + ' 条';
+  const list = document.getElementById('memory-groups');
+  for (const [name, entries] of groups) {
+    const section = document.createElement('section');
+    const heading = document.createElement('h4');
+    heading.textContent = name;
+    section.append(heading);
+    for (const text of entries) {
+      const line = document.createElement('p');
+      line.textContent = text;
+      section.append(line);
+    }
+    list.append(section);
+  }
+  if (!records.length) list.append(document.createElement('section')).textContent = '暂无记忆';
+})();
+</script></html>
