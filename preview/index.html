@@ -1,0 +1,384 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>用户记忆 · 工作台与管理后台</title>
+<style>
+body{margin:0;background:#f1f4f9;color:#66748c;font:14px system-ui}
+header{height:50px;display:flex;justify-content:center;align-items:center;gap:6px;background:white;border-bottom:1px solid #8798af30}
+button{font:inherit;color:inherit;background:transparent;border:0;padding:7px 22px;border-radius:8px;cursor:pointer}
+button[aria-pressed=true]{background:#e9f3ff;color:#1678ed;font-weight:600}
+body.dark header{background:#16161e;color:#bbbaca}
+body.dark button[aria-pressed=true]{background:#302e57;color:#c6c4ff}
+iframe{display:block;border:0;width:100%;height:calc(100dvh - 51px)}
+[hidden]{display:none}
+</style>
+<header><button data-view="light">工作台 · 用户记忆</button><button data-view="dark">后台 · 记忆管理</button></header>
+<iframe hidden id="light" title="工作台" srcdoc="&lt;!doctype html&gt;&lt;html lang=&quot;zh-CN&quot;&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1&quot;&gt;&lt;title&gt;记忆策略配置&lt;/title&gt;&lt;style&gt;body{margin:0;background:#f1f4f9}i[data-lucide]{display:inline-block;width:18px}i[data-lucide]:before{content:&quot;◇&quot;}i[data-lucide=settings]:before{content:&quot;⚙&quot;}&lt;/style&gt;&lt;div id=&quot;memory-prototype&quot;&gt;
+&lt;style&gt;
+#memory-prototype{font:14px/1.6 -apple-system,BlinkMacSystemFont,&#x27;PingFang SC&#x27;,&#x27;Microsoft YaHei&#x27;,sans-serif;color:#282e3c;background:#f1f4f9;padding:14px;display:grid;grid-template-columns:200px minmax(0,1fr);gap:14px;border-radius:18px}#memory-prototype *{box-sizing:border-box}#memory-prototype aside{background:#fbfcfe;border-radius:24px;padding:22px 14px;display:flex;flex-direction:column;gap:14px}#memory-prototype .brand{font-size:17px;font-weight:600;margin-bottom:8px}#memory-prototype .muted{color:#788397;font-size:12px}#memory-prototype .picker{background:white;border:1px solid #e5e8ee;border-radius:12px;padding:10px}#memory-prototype button{font:inherit;cursor:pointer}#memory-prototype .blue{background:#1687ff;border:0;border-radius:12px;padding:10px 21px;color:white;font-weight:500}#memory-prototype nav div{padding:12px 10px;color:#6d7a92;display:flex;gap:12px;align-items:center}#memory-prototype nav .active{background:#e9f2ff;color:#1687ff;border-radius:11px}#memory-prototype svg{width:18px;height:18px;flex-shrink:0}#memory-prototype .history{padding:12px 10px;color:#8290a3}#memory-prototype .account{margin-top:auto;background:#f5f7fb;border-radius:14px;padding:12px}#memory-prototype main{background:white;border-radius:24px;padding:20px 26px 30px;min-width:0}#memory-prototype .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:34px}#memory-prototype .top strong{margin:auto;font-size:18px}#memory-prototype .tools{display:flex;gap:15px;color:#718099}#memory-prototype h2{font-size:22px;margin:0 0 20px;display:flex;gap:9px;align-items:center}#memory-prototype h2 svg{color:#1687ff;width:23px;height:23px}#memory-prototype .panel{border:1px solid #e9edf3;border-radius:16px;background:#fafbfe;margin-bottom:20px;overflow:hidden}#memory-prototype .panel-head{padding:15px 22px;border-bottom:1px solid #e9edf3;display:flex;justify-content:space-between;align-items:center;gap:12px}#memory-prototype h3{margin:0;font-size:17px;font-weight:600}#memory-prototype .panel-body{padding:0 22px}#memory-prototype .row{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:20px 0;border-bottom:1px solid #edf0f4}#memory-prototype .row:last-child{border-bottom:0}#memory-prototype .hint{color:#7c8798;font-size:12px;margin-top:5px;max-width:400px}#memory-prototype .model-value{background:#f4f6fa;border:0;border-radius:9px;padding:9px 12px;color:#6f7b8d}#memory-prototype .switch{appearance:none;width:40px;height:23px;border-radius:20px;background:#c9d1dc;position:relative;flex-shrink:0;cursor:pointer;margin:0}#memory-prototype .switch:before{content:&#x27;&#x27;;position:absolute;width:17px;height:17px;border-radius:50%;background:white;top:3px;left:3px;box-shadow:0 1px 3px #0002;transition:transform .15s}#memory-prototype .switch:checked{background:#1687ff}#memory-prototype .switch:checked:before{transform:translateX(17px)}#memory-prototype input:disabled{cursor:not-allowed;opacity:.45}#memory-prototype .field-row{align-items:flex-start;flex-direction:column;gap:12px}#memory-prototype .checks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px 20px;width:100%}#memory-prototype .checks label{display:flex;align-items:center;gap:7px;font-size:13px;white-space:nowrap}#memory-prototype .checks input{accent-color:#1687ff;width:15px;height:15px;margin:0}#memory-prototype .disabled{opacity:.5}#memory-prototype .status{font-size:12px;color:#708199;min-height:20px}#memory-prototype .error{color:#cc4444}#memory-prototype .foot{padding:0 22px 12px}#memory-prototype .badge{font-size:11px;background:#edf3fd;color:#4d82bc;border-radius:5px;padding:2px 6px;margin-left:8px;font-weight:400}@media(max-width:760px){#memory-prototype{grid-template-columns:150px minmax(0,1fr);padding:8px;gap:8px}#memory-prototype aside{padding:18px 10px}#memory-prototype main{padding:20px 16px}#memory-prototype .checks{grid-template-columns:repeat(2,minmax(0,1fr))}#memory-prototype .brand{font-size:14px}#memory-prototype .model .row{align-items:flex-start;flex-direction:column;gap:8px}}@media(max-width:500px){#memory-prototype{display:block}#memory-prototype aside{display:none}#memory-prototype main{padding:18px 12px}#memory-prototype .panel-head,#memory-prototype .panel-body{padding-left:14px;padding-right:14px}#memory-prototype .top{margin-bottom:24px}}
+#memory-prototype .minor{border:1px solid #d9e1eb;background:white;color:#48556b;border-radius:10px;padding:8px 14px}#memory-prototype dialog{color:#282e3c;border:1px solid #dde4ee;border-radius:16px;width:min(430px,90vw);padding:24px}#memory-prototype dialog::backdrop{background:#15284455}#memory-prototype textarea{box-sizing:border-box;width:100%;padding:10px;border:1px solid #ccd5e1;border-radius:8px;font:inherit}#records p{padding:10px 0;border-bottom:1px solid #edf0f4;overflow-wrap:anywhere;white-space:pre-wrap}#clear:disabled{opacity:.5}#memory-prototype{grid-template-columns:clamp(238px,18vw,282px) minmax(0,1fr)}#memory-prototype aside{padding:22px 15px 14px;gap:12px;background:#fcfdff}#memory-prototype .brand{display:flex;align-items:center;gap:6px;white-space:nowrap}#memory-prototype .brand em{font-style:normal;color:#248fff;font-size:25px}#memory-prototype .brand span{margin-left:auto;border-radius:50%;background:#f4f6fa;padding:0 6px;color:#8090a9}#memory-prototype .seg{display:flex;background:#edf1f7;border-radius:11px;padding:4px;color:#8190a7;text-align:center}#memory-prototype .seg&gt;*{width:50%;padding:5px}#memory-prototype .seg b{background:white;border-radius:8px;color:#188cff}#memory-prototype aside&gt;.blue{font-weight:600;margin-bottom:10px}#memory-prototype nav div{padding:14px 16px;font-size:16px}#memory-prototype nav i{font-style:normal;font-size:21px;width:22px;text-align:center}#memory-prototype .search{background:#f6f8fb;border:1px solid #e0e5ee;border-radius:8px;padding:8px;color:#a5b1c4}#memory-prototype aside small{color:#a5b1c4;padding:6px 12px 30px}#memory-prototype .account{display:flex;align-items:center;gap:10px}#memory-prototype .account i{font-style:normal;background:#1687ff;color:white;width:38px;text-align:center;font-size:24px;border-radius:50%}#memory-prototype .checks{grid-template-columns:repeat(3,minmax(74px,1fr)) minmax(235px,2fr)}#memory-prototype .other,#type-box{display:flex;align-items:center;gap:5px}#type-box[hidden]{display:none}#memory-prototype #type-text{width:95px;height:30px;border:1px solid #cad3df;border-radius:6px;padding:4px 7px}#type-box button{border:0;background:transparent;color:#768394;padding:4px}#type-box #type-ok{color:#0ba365}@media(max-width:1080px){#memory-prototype .checks{grid-template-columns:repeat(2,minmax(0,1fr))}#memory-prototype .other{grid-column:1/-1}}@media(max-width:750px){#memory-prototype{display:block}#memory-prototype aside{display:none}}#records{padding-top:14px}#records small{color:#788397}#records h4{margin:18px 0 2px;font-size:14px}.memory-line{display:flex;align-items:center;gap:10px;border-bottom:1px solid #e9edf3;padding:10px 0}.memory-line span{flex:1;white-space:pre-wrap;overflow-wrap:anywhere;min-width:0}.record-action{border:0;background:transparent;color:#397ac3}.record-action:last-child{color:#8a5860}#editor select{display:block;width:100%;padding:8px;margin:5px 0 14px;border:1px solid #ccd5e1;border-radius:6px;background:white}#memory-prototype{min-height:100vh} @media(min-width:1100px){#memory-prototype{grid-template-columns:clamp(230px,17vw,292px) minmax(0,1fr);gap:16px}#memory-prototype main{padding:24px clamp(24px,2vw,42px)}#memory-prototype .row{padding-top:16px;padding-bottom:16px}#memory-prototype .checks{grid-template-columns:repeat(3,minmax(76px,1fr)) minmax(252px,1.5fr)}} &lt;/style&gt;
+&lt;aside&gt;&lt;div class=&quot;brand&quot;&gt;&lt;em&gt;✦&lt;/em&gt; 智能询报价工作台 &lt;span&gt;⇤&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;muted&quot;&gt;⊞　智能体选择&lt;/div&gt;&lt;div class=&quot;seg&quot;&gt;&lt;b&gt;自动匹配&lt;/b&gt;&lt;span&gt;自主选择&lt;/span&gt;&lt;/div&gt;&lt;button class=&quot;blue&quot; disabled&gt;＋ 新对话&lt;/button&gt;&lt;div class=&quot;muted&quot;&gt;⊞　功能导航 &lt;span style=&quot;float:right&quot;&gt;⌄&lt;/span&gt;&lt;/div&gt;&lt;nav&gt;&lt;div&gt;&lt;i style=&quot;color:#218aff&quot;&gt;◷&lt;/i&gt;定时任务&lt;/div&gt;&lt;div&gt;&lt;i style=&quot;color:#58bd22&quot;&gt;↶&lt;/i&gt;执行历史&lt;/div&gt;&lt;div&gt;&lt;i style=&quot;color:#9754ff&quot;&gt;▱&lt;/i&gt;文件管理&lt;/div&gt;&lt;div&gt;&lt;i style=&quot;color:#0bbbc5&quot;&gt;♢&lt;/i&gt;连接器&lt;/div&gt;&lt;div&gt;&lt;i style=&quot;color:#ff9300&quot;&gt;⚙&lt;/i&gt;系统设置&lt;/div&gt;&lt;/nav&gt;&lt;div class=&quot;muted&quot;&gt;◴　历史对话&lt;/div&gt;&lt;div class=&quot;search&quot;&gt;⚲　搜索对话...&lt;/div&gt;&lt;small&gt;暂无历史对话&lt;/small&gt;&lt;div class=&quot;account&quot;&gt;&lt;i&gt;♙&lt;/i&gt;&lt;div&gt;&lt;b&gt;智能询报价&lt;/b&gt;&lt;div class=&quot;muted&quot;&gt;管理员&lt;/div&gt;&lt;/div&gt;&lt;span style=&quot;margin-left:auto&quot;&gt;⇥&lt;/span&gt;&lt;/div&gt;&lt;/aside&gt;
+&lt;main&gt;&lt;div class=&quot;top&quot;&gt;&lt;strong&gt;下单智能体&lt;/strong&gt;&lt;div class=&quot;tools&quot;&gt;&lt;i data-lucide=&quot;settings&quot;&gt;&lt;/i&gt;&lt;i data-lucide=&quot;moon&quot;&gt;&lt;/i&gt;&lt;/div&gt;&lt;/div&gt;&lt;h2&gt;&lt;i data-lucide=&quot;settings&quot;&gt;&lt;/i&gt;系统设置&lt;/h2&gt;
+&lt;section class=&quot;panel model&quot;&gt;&lt;div class=&quot;panel-head&quot;&gt;&lt;h3&gt;AI 模型配置&lt;/h3&gt;&lt;button type=&quot;button&quot; class=&quot;blue&quot; disabled&gt;保 存&lt;/button&gt;&lt;/div&gt;&lt;div class=&quot;panel-body&quot;&gt;&lt;div class=&quot;row&quot;&gt;&lt;span&gt;API Key&lt;/span&gt;&lt;span class=&quot;model-value&quot;&gt;••••••••••••••••••••••••&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;row&quot;&gt;&lt;span&gt;默认模型&lt;/span&gt;&lt;span class=&quot;model-value&quot;&gt;Deepseek/deepseek-v4-pro ⌄&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;&lt;/section&gt;
+&lt;section class=&quot;panel&quot; aria-labelledby=&quot;user-memory-title&quot;&gt;
+&lt;header class=&quot;panel-head&quot;&gt;&lt;h3 id=&quot;user-memory-title&quot;&gt;用户记忆&lt;/h3&gt;&lt;small id=&quot;memory-count&quot; style=&quot;color:#788397&quot;&gt;&lt;/small&gt;&lt;/header&gt;
+&lt;div class=&quot;panel-body&quot; id=&quot;memory-groups&quot;&gt;&lt;/div&gt;
+&lt;/section&gt;&lt;/main&gt;&lt;/div&gt;
+&lt;style&gt;
+#memory-groups section{padding:18px 0;border-bottom:1px solid #e8edf4}
+#memory-groups section:last-child{border:0}
+#memory-groups h4{font-size:14px;margin:0 0 6px}
+#memory-groups p{margin:4px 0;color:#526077;white-space:pre-wrap;overflow-wrap:anywhere}
+&lt;/style&gt;
+&lt;script&gt;
+(()=&gt;{
+  let records = [
+    {type:&#x27;关注品牌&#x27;,text:&#x27;询价时优先查看西门子和施耐德。&#x27;},
+    {type:&#x27;报价习惯&#x27;,text:&#x27;比较报价时，优先查看有现货的供应商。&#x27;}
+  ];
+  try {
+    const saved = JSON.parse(localStorage.getItem(&#x27;light-memory-groups-v2&#x27;));
+    const legacy = JSON.parse(localStorage.getItem(&#x27;light-memory-demo-v1&#x27;));
+    if (Array.isArray(saved)) records = saved;
+    else if (Array.isArray(legacy)) records = legacy.map(text =&gt; ({type:&#x27;其他记忆&#x27;,text}));
+  } catch {}
+  const groups = new Map();
+  records = records.filter(item =&gt; item &amp;&amp; typeof item.text === &#x27;string&#x27; &amp;&amp; item.text.trim());
+  for (const {type,text} of records) {
+    const name = type || &#x27;其他记忆&#x27;;
+    if (!groups.has(name)) groups.set(name, []);
+    groups.get(name).push(text);
+  }
+  document.getElementById(&#x27;memory-count&#x27;).textContent = &#x27;所有智能体共享 · 共 &#x27; + records.length + &#x27; 条&#x27;;
+  const list = document.getElementById(&#x27;memory-groups&#x27;);
+  for (const [name, entries] of groups) {
+    const section = document.createElement(&#x27;section&#x27;);
+    const heading = document.createElement(&#x27;h4&#x27;);
+    heading.textContent = name;
+    section.append(heading);
+    for (const text of entries) {
+      const line = document.createElement(&#x27;p&#x27;);
+      line.textContent = text;
+      section.append(line);
+    }
+    list.append(section);
+  }
+  if (!records.length) list.append(document.createElement(&#x27;section&#x27;)).textContent = &#x27;暂无记忆&#x27;;
+})();
+&lt;/script&gt;&lt;/html&gt;"></iframe>
+<iframe hidden id="dark" title="管理后台" srcdoc="&lt;!doctype html&gt;&lt;html lang=&quot;zh-CN&quot;&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;style&gt;body{margin:0;background:#101016}&lt;/style&gt;&lt;div id=&quot;agent-memory-dark&quot;&gt;
+&lt;style&gt;
+#agent-memory-dark{color-scheme:dark;background:#0f1016;color:#ddd;font:14px/1.6 -apple-system,BlinkMacSystemFont,&#x27;PingFang SC&#x27;,&#x27;Microsoft YaHei&#x27;,sans-serif;display:grid;grid-template-columns:175px minmax(0,1fr);min-height:100vh}#agent-memory-dark *{box-sizing:border-box}#agent-memory-dark [hidden]{display:none!important}#agent-memory-dark button,#agent-memory-dark input{font:inherit}#agent-memory-dark button{cursor:pointer}#agent-memory-dark button:disabled{cursor:default}#agent-memory-dark .global{background:#0c0d19;color:#a5a5b0;padding:20px 22px}#agent-memory-dark .logo{margin:0 auto 35px;width:78px;height:78px;border:4px solid #242431;border-radius:50%;background:white;color:#5444ba;text-align:center;line-height:1.1;display:flex;flex-direction:column;justify-content:center;font-weight:700}#agent-memory-dark .logo b{font-size:37px;line-height:30px}#agent-memory-dark .logo span{font-size:13px}#agent-memory-dark .global p{margin:0;padding:16px 8px;font-weight:600}#agent-memory-dark .global p span{float:right}#agent-memory-dark .global .sub{font-weight:400;padding:16px 8px}#agent-memory-dark .workspace{min-width:0}#agent-memory-dark .tabs{display:flex;background:#16161e;border-bottom:1px solid #24242c;color:#999;flex-wrap:wrap}#agent-memory-dark .tabs span{padding:10px 12px;border:1px solid #292930;background:#202027;border-radius:9px 9px 0 0}#agent-memory-dark .tabs .current{color:#8175ff;background:#16161e}#agent-memory-dark .crumb{background:#16161e;padding:13px 20px;color:#999}#agent-memory-dark .crumb b{color:#ddd;font-weight:400}#agent-memory-dark .editor{margin:22px 20px;background:#090909}#agent-memory-dark .heading{display:flex;align-items:center;gap:20px;padding:20px 24px;background:#131313;border-bottom:1px solid #292929;flex-wrap:wrap}#agent-memory-dark .back{color:#ccc;font-size:13px}#agent-memory-dark h1{font-size:22px;margin:0;color:#eee}#agent-memory-dark .tag{font-size:12px;color:#9290fa;background:#1c1a37;border-radius:25px;padding:3px 12px}#agent-memory-dark .actions{margin-left:auto;display:flex;gap:8px}#agent-memory-dark .save{background:#5d58d6;border:1px solid #5d58d6;color:white;padding:10px 18px;border-radius:10px;box-shadow:0 4px 14px #5d58d62b}#agent-memory-dark .delete{background:transparent;border:1px solid #e5454d;color:#e5454d;padding:10px 15px;border-radius:10px}#agent-memory-dark .body{display:grid;grid-template-columns:150px minmax(0,1fr);padding-top:20px;min-height:650px}#agent-memory-dark .menu{background:#131313;border-right:1px solid #292929;padding-top:16px}#agent-memory-dark .menu button{width:100%;border:0;background:transparent;color:#999;text-align:left;padding:14px 20px}#agent-memory-dark .menu button.active{color:#1895ff;background:#121f30}#agent-memory-dark .content{padding:20px;min-width:0}#agent-memory-dark .panel{background:#131313;border:1px solid #292929;border-radius:9px;padding:25px}#agent-memory-dark h2{font-size:18px;color:#eee;margin:0 0 4px}#agent-memory-dark .subtitle{color:#929292;margin:0 0 12px;font-size:13px}#agent-memory-dark .scope{display:inline-block;color:#8b88ed;background:#1c1b2d;border:1px solid #302e4a;border-radius:4px;font-size:11px;padding:1px 7px;margin-left:10px;vertical-align:middle;font-weight:400}#agent-memory-dark .row{display:flex;justify-content:space-between;gap:25px;align-items:center;padding:25px 0;border-bottom:1px solid #292929}#agent-memory-dark .row:last-of-type{border:0}#agent-memory-dark .label{font-weight:500;color:#ddd}#agent-memory-dark .hint{font-size:12px;color:#929292;margin:7px 0 0;line-height:1.7}#agent-memory-dark .switch{appearance:none;width:42px;height:23px;background:#454545;border-radius:20px;position:relative;flex-shrink:0;margin:0;cursor:pointer;border:1px solid transparent}#agent-memory-dark .switch:before{content:&#x27;&#x27;;position:absolute;width:17px;height:17px;background:#fff;border-radius:50%;left:2px;top:2px;transition:transform .15s}#agent-memory-dark .switch:checked{background:#1890ff}#agent-memory-dark .switch:checked:before{transform:translateX(19px)}#agent-memory-dark .fields{display:block}#agent-memory-dark .choices{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:18px}#agent-memory-dark .choice{display:flex;gap:8px;align-items:center;border:1px solid #3c3c3c;background:#1a1a1a;border-radius:6px;padding:11px 12px;font-size:13px;white-space:nowrap;cursor:pointer}#agent-memory-dark .choice:has(input:checked){border-color:#1890ff;background:#121e2c}#agent-memory-dark .choice input{accent-color:#1890ff;width:16px;height:16px;margin:0}#agent-memory-dark .disabled{opacity:.4}#agent-memory-dark input:disabled{cursor:not-allowed}#agent-memory-dark .bottom{font-size:12px;color:#888;margin-top:18px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}#agent-memory-dark .bottom span{padding:2px 8px;border:1px solid #333;border-radius:4px;color:#bbb}#agent-memory-dark .status{min-height:22px;margin-top:16px;color:#9fa1c4;font-size:12px}#agent-memory-dark .error{color:#ff7070}#agent-memory-dark .basic-field{margin-top:23px}#agent-memory-dark .basic-field&gt;label{display:block;margin-bottom:7px}#agent-memory-dark .mock-input{border:1px solid #3d3d3d;background:#1a1a1a;border-radius:6px;padding:10px 13px;color:#ccc}#agent-memory-dark .required{color:#ed4f4f}@media(min-width:1400px){#agent-memory-dark{grid-template-columns:210px minmax(0,1fr);min-height:100vh}#agent-memory-dark .body{grid-template-columns:190px minmax(0,1fr);min-height:760px}#agent-memory-dark .content{padding:32px}#agent-memory-dark .panel{padding:32px}#agent-memory-dark .row{padding:30px 0}}@media(max-width:1000px){#agent-memory-dark{grid-template-columns:140px minmax(0,1fr)}#agent-memory-dark .global{padding:20px 10px}#agent-memory-dark .editor{margin:16px 12px}#agent-memory-dark .body{grid-template-columns:116px minmax(0,1fr)}#agent-memory-dark .menu button{padding:13px}#agent-memory-dark .content{padding:14px}#agent-memory-dark .panel{padding:20px}#agent-memory-dark .choices{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:650px){#agent-memory-dark{display:block}#agent-memory-dark .global{display:none}#agent-memory-dark .heading{padding:16px;gap:10px}#agent-memory-dark .tag{width:100%;order:3}#agent-memory-dark .back{display:none}#agent-memory-dark .body{display:block}#agent-memory-dark .menu{display:flex;flex-wrap:wrap;padding:0;border-bottom:1px solid #292929}#agent-memory-dark .menu button{width:auto;padding:10px 12px}#agent-memory-dark .tabs span:not(.current){display:none}#agent-memory-dark .editor{margin:12px 0}#agent-memory-dark .content{padding:12px}#agent-memory-dark .panel{padding:16px}#agent-memory-dark h1{font-size:19px}#agent-memory-dark .delete{display:none}}
+&lt;/style&gt;
+&lt;style&gt;
+#agent-memory-dark .custom-row { display: contents; }
+#agent-memory-dark #type-editor {
+  grid-column: 1 / -1;
+  min-width: 0;
+  margin-top: 10px;
+}
+#agent-memory-dark .json-caption {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  margin-bottom: 8px;
+  font-size: 13px;
+  color: #ddd;
+}
+#agent-memory-dark .json-caption small { color: #999; font-size: 12px; }
+#agent-memory-dark #types-json {
+  display: block;
+  width: 100%;
+  min-height: 64px;
+  resize: vertical;
+  padding: 10px 12px;
+  background: #1a1a1a;
+  color: #eee;
+  border: 1px solid #414141;
+  border-radius: 6px;
+  font: 13px/1.6 Menlo, monospace;
+}
+#types-json:focus { outline: 1px solid #1890ff; }
+#agent-memory-dark #types-json[aria-invalid=true] { border-color: #ff7070; }
+#json-error:not(:empty) { font-size: 12px; margin-top: 6px; }
+&lt;/style&gt;&lt;aside class=&quot;global&quot;&gt;&lt;div class=&quot;logo&quot;&gt;&lt;b&gt;∞&lt;/b&gt;&lt;span&gt;千匠智元&lt;/span&gt;&lt;/div&gt;&lt;p&gt;开发工具 &lt;span&gt;⌄&lt;/span&gt;&lt;/p&gt;&lt;p&gt;AI 能力工厂 &lt;span&gt;⌄&lt;/span&gt;&lt;/p&gt;&lt;p&gt;资源中心 &lt;span&gt;⌄&lt;/span&gt;&lt;/p&gt;&lt;p&gt;安全与审计 &lt;span&gt;⌄&lt;/span&gt;&lt;/p&gt;&lt;p&gt;token聚合管理 &lt;span&gt;⌄&lt;/span&gt;&lt;/p&gt;&lt;p&gt;API KEYS &lt;span&gt;⌄&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Agent管理 &lt;span&gt;⌃&lt;/span&gt;&lt;/p&gt;&lt;button id=&quot;config-link&quot;&gt;智能体管理&lt;/button&gt;&lt;p class=&quot;sub&quot;&gt;知识库管理&lt;/p&gt;&lt;p class=&quot;sub&quot;&gt;文档列表&lt;/p&gt;&lt;p class=&quot;sub&quot;&gt;标签管理&lt;/p&gt;&lt;p class=&quot;sub&quot;&gt;技能库管理&lt;/p&gt;&lt;p class=&quot;sub&quot;&gt;Prompt管理&lt;/p&gt;&lt;p class=&quot;sub&quot;&gt;业务术语管理&lt;/p&gt;&lt;p class=&quot;sub&quot;&gt;会话管理&lt;/p&gt;&lt;p class=&quot;sub&quot;&gt;聊天记录&lt;/p&gt;&lt;button id=&quot;admin-link&quot;&gt;用户记忆管理&lt;/button&gt;&lt;p class=&quot;sub&quot;&gt;服务注册&lt;/p&gt;&lt;p class=&quot;sub&quot;&gt;消息集成&lt;/p&gt;&lt;/aside&gt;
+&lt;div class=&quot;workspace&quot;&gt;&lt;div class=&quot;tabs&quot;&gt;&lt;span&gt;项目管理&lt;/span&gt;&lt;span&gt;智能体管理 ×&lt;/span&gt;&lt;span&gt;会话管理 ×&lt;/span&gt;&lt;span&gt;聊天记录 ×&lt;/span&gt;&lt;button id=&quot;config-tab&quot;&gt;智能体配置&lt;/button&gt;&lt;button id=&quot;admin-tab&quot;&gt;用户记忆管理&lt;/button&gt;&lt;/div&gt;&lt;div class=&quot;crumb&quot;&gt;Agent管理 ／ 智能体管理 ／ &lt;b&gt;智能体配置&lt;/b&gt;&lt;/div&gt;&lt;div class=&quot;editor&quot;&gt;&lt;header class=&quot;heading&quot;&gt;&lt;span class=&quot;back&quot;&gt;← 返回&lt;/span&gt;&lt;h1&gt;智能体配置&lt;/h1&gt;&lt;span class=&quot;tag&quot;&gt;商品需求预测与补货（独立测试）&lt;/span&gt;&lt;div class=&quot;actions&quot;&gt;&lt;button class=&quot;save&quot; id=&quot;dark-save&quot;&gt;保存配置&lt;/button&gt;&lt;button class=&quot;delete&quot; disabled&gt;删 除&lt;/button&gt;&lt;/div&gt;&lt;/header&gt;&lt;div class=&quot;body&quot;&gt;&lt;nav class=&quot;menu&quot; aria-label=&quot;智能体配置菜单&quot;&gt;&lt;button data-page=&quot;basic&quot;&gt;基本信息&lt;/button&gt;&lt;button disabled&gt;提示词&lt;/button&gt;&lt;button disabled&gt;技能库&lt;/button&gt;&lt;button disabled&gt;知识库&lt;/button&gt;&lt;button disabled&gt;消息&lt;/button&gt;&lt;button data-page=&quot;memory&quot; class=&quot;active&quot; aria-current=&quot;page&quot;&gt;记忆策略&lt;/button&gt;&lt;/nav&gt;&lt;main class=&quot;content&quot;&gt;
+&lt;section class=&quot;panel&quot; id=&quot;dark-memory&quot;&gt;&lt;h2&gt;记忆策略&lt;span class=&quot;scope&quot;&gt;当前智能体&lt;/span&gt;&lt;/h2&gt;&lt;p class=&quot;subtitle&quot;&gt;统一管理记忆的自动记录与长期沉淀，配置仅对当前智能体生效。&lt;/p&gt;&lt;div class=&quot;row&quot;&gt;&lt;div&gt;&lt;label class=&quot;label&quot; for=&quot;dark-enabled&quot;&gt;启用记忆功能&lt;/label&gt;&lt;p class=&quot;hint&quot;&gt;开启后，平台可记录和使用记忆。关闭不会删除已保存的记忆。&lt;/p&gt;&lt;/div&gt;&lt;input id=&quot;dark-enabled&quot; type=&quot;checkbox&quot; role=&quot;switch&quot; class=&quot;switch&quot; checked&gt;&lt;/div&gt;&lt;div class=&quot;row&quot; id=&quot;dark-auto-row&quot;&gt;&lt;div&gt;&lt;label class=&quot;label&quot; for=&quot;dark-auto&quot;&gt;自动记录偏好信息&lt;/label&gt;&lt;p class=&quot;hint&quot;&gt;从已接入记忆流程的对话和任务交互中自动提取偏好信息。&lt;/p&gt;&lt;/div&gt;&lt;input id=&quot;dark-auto&quot; type=&quot;checkbox&quot; role=&quot;switch&quot; class=&quot;switch&quot; checked&gt;&lt;/div&gt;&lt;div class=&quot;row fields&quot; id=&quot;dark-fields-row&quot;&gt;&lt;div class=&quot;label&quot; id=&quot;dark-fields-label&quot;&gt;允许记录的偏好信息&lt;/div&gt;&lt;p class=&quot;hint&quot;&gt;仅自动提取所选信息，取消选择不会删除已有记忆。&lt;/p&gt;&lt;div class=&quot;choices&quot; role=&quot;group&quot; aria-labelledby=&quot;dark-fields-label&quot;&gt;&lt;label class=&quot;choice&quot;&gt;&lt;input type=&quot;checkbox&quot; value=&quot;displayName&quot;&gt;称呼&lt;/label&gt;&lt;label class=&quot;choice&quot;&gt;&lt;input type=&quot;checkbox&quot; value=&quot;role&quot;&gt;角色&lt;/label&gt;&lt;label class=&quot;choice&quot;&gt;&lt;input type=&quot;checkbox&quot; value=&quot;department&quot;&gt;部门&lt;/label&gt;&lt;label class=&quot;choice&quot;&gt;&lt;input type=&quot;checkbox&quot; value=&quot;company&quot;&gt;公司&lt;/label&gt;&lt;label class=&quot;choice&quot;&gt;&lt;input type=&quot;checkbox&quot; value=&quot;preferredBrand&quot; checked&gt;关注品牌&lt;/label&gt;&lt;label class=&quot;choice&quot;&gt;&lt;input type=&quot;checkbox&quot; value=&quot;preferredCategory&quot; checked&gt;关注类别&lt;/label&gt;&lt;label class=&quot;choice&quot;&gt;&lt;input type=&quot;checkbox&quot; value=&quot;preferredLanguage&quot; checked&gt;偏好语言&lt;/label&gt;&lt;div class=&quot;custom-row&quot;&gt;
+&lt;label class=&quot;choice&quot;&gt;&lt;input type=&quot;checkbox&quot; value=&quot;remember&quot; checked&gt;其他记忆&lt;/label&gt;
+&lt;div id=&quot;type-editor&quot;&gt;
+&lt;div class=&quot;json-caption&quot;&gt;&lt;label for=&quot;types-json&quot;&gt;自定义记忆类型&lt;/label&gt;&lt;small id=&quot;json-note&quot;&gt;使用 JSON 数组填写，每个类型用双引号括起&lt;/small&gt;&lt;/div&gt;
+&lt;textarea id=&quot;types-json&quot; rows=&quot;2&quot; spellcheck=&quot;false&quot; aria-label=&quot;自定义记忆类型 JSON&quot; aria-describedby=&quot;json-note&quot;&gt;[&quot;报价习惯&quot;, &quot;常用操作&quot;]&lt;/textarea&gt;
+
+&lt;div class=&quot;error&quot; role=&quot;alert&quot; id=&quot;json-error&quot;&gt;&lt;/div&gt;
+&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class=&quot;row&quot; id=&quot;dark-daily-row&quot;&gt;&lt;div&gt;&lt;label class=&quot;label&quot; for=&quot;dark-daily&quot;&gt;定期沉淀记忆&lt;/label&gt;&lt;p class=&quot;hint&quot;&gt;系统定期整理已有记录，将满足条件的信息保存为长期记忆。&lt;/p&gt;&lt;/div&gt;&lt;input id=&quot;dark-daily&quot; type=&quot;checkbox&quot; role=&quot;switch&quot; class=&quot;switch&quot; checked&gt;&lt;/div&gt;&lt;div class=&quot;bottom&quot;&gt;生效范围 &lt;span&gt;当前智能体&lt;/span&gt;&lt;/div&gt;&lt;/section&gt;
+&lt;section class=&quot;panel&quot; id=&quot;dark-basic&quot; hidden&gt;&lt;h2&gt;基本信息&lt;/h2&gt;&lt;p class=&quot;subtitle&quot;&gt;编辑智能体的基本属性&lt;/p&gt;&lt;div class=&quot;basic-field&quot;&gt;&lt;label&gt;名称 &lt;span class=&quot;required&quot;&gt;*&lt;/span&gt;&lt;/label&gt;&lt;div class=&quot;mock-input&quot;&gt;商品需求预测与补货（独立测试）&lt;/div&gt;&lt;/div&gt;&lt;div class=&quot;basic-field&quot;&gt;&lt;label&gt;招呼语 &lt;span class=&quot;required&quot;&gt;*&lt;/span&gt;&lt;/label&gt;&lt;div class=&quot;mock-input&quot;&gt;预测下季度湖北省销量&lt;/div&gt;&lt;/div&gt;&lt;div class=&quot;basic-field&quot;&gt;&lt;label&gt;简介 &lt;span class=&quot;required&quot;&gt;*&lt;/span&gt;&lt;/label&gt;&lt;div class=&quot;mock-input&quot;&gt;独立测试商品销量预测与补货，从本智能体绑定的运营系统读取订单、商品和库存。&lt;/div&gt;&lt;/div&gt;&lt;div class=&quot;basic-field&quot;&gt;&lt;label&gt;来源渠道&lt;/label&gt;&lt;div class=&quot;mock-input&quot; style=&quot;color:#888&quot;&gt;智能询报价工作台　不可修改&lt;/div&gt;&lt;/div&gt;&lt;/section&gt;&lt;div id=&quot;dark-status&quot; class=&quot;status&quot; aria-live=&quot;polite&quot;&gt;&lt;/div&gt;&lt;/main&gt;&lt;/div&gt;&lt;/div&gt;&lt;style&gt;
+#agent-memory-dark .global{height:100vh;overflow:auto;position:sticky;top:0;padding:12px 10px;scrollbar-width:thin}
+#agent-memory-dark .global p,#agent-memory-dark .global button{display:block;padding:13px 16px;width:100%;text-align:left}
+#agent-memory-dark .global button,.tabs button{background:none;border:0;color:inherit}
+#agent-memory-dark .global .chosen{color:#65aaff;background:#16223a;border-radius:5px}
+#agent-memory-dark .tabs button{padding:8px 12px;border:1px solid #292930;border-radius:8px 8px 0 0}
+#agent-memory-dark .tabs button.current{color:#827aff}
+#management{margin:18px;background:#0a0a0a;padding:20px;min-height:calc(100vh - 130px)}
+#management h1{background:#141414;padding:16px 20px;border-bottom:1px solid #292929;font-size:20px}
+#filters,.gridwrap,#record-dialog{background:#141414;border:1px solid #2b2b30;border-radius:9px;color:#e4e4eb}
+#filters{display:flex;flex-wrap:wrap;align-items:center;gap:16px;padding:16px 20px;margin:20px 0}
+#management :is(input,select,textarea,button){font:inherit;color:inherit;background:#1b1b1c;border:1px solid #404045;border-radius:7px;padding:8px 12px}
+#filters .searchbox{display:flex;flex:1;max-width:360px;min-width:230px}
+#filters .searchbox input{width:100%;min-width:0;border-radius:8px 0 0 8px}
+#management .primary{background:#5e5bd5;color:white;border-color:#5e5bd5;white-space:nowrap}
+#filters .searchbox button{border-radius:0 8px 8px 0}
+#filters .dates{display:flex;align-items:center;gap:7px;color:#777;background:#1b1b1b;border:1px solid #404040;border-radius:10px;height:39px;padding:0 11px}
+#filters .dates:focus-within{border-color:#7775db}
+#filters .dates label{position:relative;width:105px}
+#filters .dates label:not(.filled):not(:focus-within)::before{content:attr(data-label);position:absolute;pointer-events:none;color:#858585;top:50%;transform:translateY(-50%)}
+#filters .dates input{width:100%;border:none;padding:0;background:transparent;color:#ddd;font-size:13px;outline:none}
+#filters .dates label:not(.filled):not(:focus-within) input{opacity:0}
+#filters .dates input::-webkit-calendar-picker-indicator{display:none}
+#filters #calendar-open{position:relative;background:linear-gradient(#777,#777) 0 3px/100% 1px no-repeat;border:1.5px solid #777;border-radius:2px;width:14px;height:13px;padding:0}
+#calendar-open:before{content:&#x27;&#x27;;position:absolute;top:-3px;left:2px;width:6px;height:4px;border-inline:1px solid #777}
+.gridwrap{overflow:auto}
+#management table{width:100%;min-width:940px;border-collapse:collapse;text-align:left;background:#16161e;font-size:14px}
+#management th{background:#202028;font-weight:600;white-space:nowrap}
+#management td,#management th{padding:16px 14px;border-bottom:1px solid #25252d}
+#management td.memory-copy{width:31%;overflow-wrap:anywhere}
+#management td:last-child{white-space:nowrap}
+#management .identity{vertical-align:middle;border-right:1px solid #282831;background:#191921;white-space:nowrap}
+#management .account-start td{border-top:1px solid #393943}
+#management tbody tr:hover{background:#1d1e2a}
+#management small{display:block;color:#9899aa;font-size:12px}
+#management td button{font-size:13px;padding:6px 8px;border:1px solid transparent;background:transparent}
+#management td button:first-child{border-color:#29428a;color:#60aaff}
+#management .danger{color:#ff6969;border-color:#70282c}
+#management button:hover{filter:brightness(1.25);background-color:#292942}
+#record-dialog{width:min(510px,92vw);padding:24px;box-shadow:0 20px 80px #0009}
+#record-dialog::backdrop{background:#0009}
+#record-dialog [hidden]{display:none!important}#record-dialog.delete-confirm{width:min(416px,92vw);padding:24px;background:#141414}
+#record-dialog.delete-confirm #record-title{display:flex;align-items:center;gap:12px;color:#f0f0f0;font:600 16px/24px &quot;PingFang SC&quot;,&quot;Microsoft YaHei&quot;,sans-serif;margin:0}
+#record-dialog.delete-confirm #record-title::before{content:&quot;!&quot;;width:22px;height:22px;border-radius:50%;background:#faad14;color:#201800;font:600 15px/22px Arial;text-align:center}
+#record-dialog.delete-confirm #metadata{margin:8px 0 24px 34px;color:#d9d9d9;font:400 14px/22px &quot;PingFang SC&quot;,&quot;Microsoft YaHei&quot;,sans-serif}
+#record-dialog label{display:block;margin:15px 0}
+#record-dialog input,#record-dialog textarea{display:block;margin-top:6px;width:100%}
+#record-dialog footer{display:flex;justify-content:flex-end;gap:10px;margin-top:20px}
+#record-dialog p{white-space:pre-wrap;overflow-wrap:anywhere;color:#b1b2bf}
+#result{color:#999aac;margin:15px 0}
+@media(max-width:750px){#management{margin:0;padding:8px}}
+&lt;/style&gt;
+&lt;section id=&quot;management&quot;&gt;
+&lt;h1&gt;用户记忆管理&lt;/h1&gt;
+&lt;form id=&quot;filters&quot;&gt;
+&lt;div class=&quot;searchbox&quot;&gt;&lt;input type=&quot;search&quot; placeholder=&quot;搜索角色、手机号、类型或内容&quot; aria-label=&quot;关键词&quot; id=&quot;keyword&quot;&gt;&lt;button class=&quot;primary&quot;&gt;搜索&lt;/button&gt;&lt;/div&gt;
+&lt;select id=&quot;agent-filter&quot; aria-label=&quot;来源智能体&quot;&gt;&lt;option value=&quot;&quot;&gt;全部智能体&lt;/option&gt;&lt;/select&gt;
+&lt;div class=&quot;dates&quot; role=&quot;group&quot; aria-label=&quot;更新时间范围&quot;&gt;
+&lt;label data-label=&quot;开始日期&quot;&gt;&lt;input type=&quot;date&quot; id=&quot;from-date&quot; aria-label=&quot;开始日期&quot;&gt;&lt;/label&gt;
+&lt;span aria-hidden=&quot;true&quot;&gt;→&lt;/span&gt;
+&lt;label data-label=&quot;结束日期&quot;&gt;&lt;input type=&quot;date&quot; id=&quot;to-date&quot; aria-label=&quot;结束日期&quot;&gt;&lt;/label&gt;
+&lt;button type=&quot;button&quot; id=&quot;calendar-open&quot; aria-label=&quot;打开日历&quot;&gt;&lt;/button&gt;
+&lt;/div&gt;
+&lt;button type=&quot;reset&quot;&gt;重置&lt;/button&gt;
+&lt;/form&gt;
+&lt;div class=&quot;gridwrap&quot;&gt;&lt;table&gt;&lt;thead&gt;&lt;tr&gt;&lt;th&gt;用户角色&lt;/th&gt;&lt;th&gt;工作台账号&lt;/th&gt;&lt;th&gt;来源智能体&lt;/th&gt;&lt;th&gt;记忆类型&lt;/th&gt;&lt;th&gt;记忆内容&lt;/th&gt;&lt;th&gt;更新时间&lt;/th&gt;&lt;th&gt;操作&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody id=&quot;rows&quot;&gt;&lt;/tbody&gt;&lt;/table&gt;&lt;/div&gt;
+&lt;div id=&quot;result&quot; role=&quot;status&quot;&gt;&lt;/div&gt;
+&lt;dialog id=&quot;record-dialog&quot;&gt;&lt;form id=&quot;record-form&quot;&gt;&lt;h2 id=&quot;record-title&quot;&gt;&lt;/h2&gt;&lt;p id=&quot;metadata&quot;&gt;&lt;/p&gt;
+&lt;label&gt;记忆类型&lt;input required maxlength=&quot;50&quot; id=&quot;record-type&quot;&gt;&lt;/label&gt;
+&lt;label&gt;记忆内容&lt;textarea id=&quot;record-text&quot; rows=&quot;5&quot; required maxlength=&quot;2000&quot;&gt;&lt;/textarea&gt;&lt;/label&gt;
+&lt;footer&gt;&lt;button type=&quot;button&quot; id=&quot;dismiss&quot;&gt;取消&lt;/button&gt;&lt;button id=&quot;apply&quot;&gt;&lt;/button&gt;&lt;/footer&gt;&lt;/form&gt;&lt;/dialog&gt;
+&lt;/section&gt;
+&lt;script&gt;
+(()=&gt;{
+const get=id=&gt;document.getElementById(id);
+const menu=get(&#x27;management&#x27;), editor=document.querySelector(&#x27;#agent-memory-dark .editor&#x27;);
+function switchPage(list){
+  menu.hidden=!list;
+  editor.hidden=list;
+  document.querySelector(&#x27;#agent-memory-dark .crumb&#x27;).textContent=list?&#x27;Agent管理 ／ 用户记忆管理&#x27;:&#x27;Agent管理 ／ 智能体管理 ／ 智能体配置&#x27;;
+  get(&#x27;admin-link&#x27;).classList.toggle(&#x27;chosen&#x27;,list);
+  get(&#x27;config-link&#x27;).classList.toggle(&#x27;chosen&#x27;,!list);
+  get(&#x27;admin-tab&#x27;).classList.toggle(&#x27;current&#x27;,list);
+  get(&#x27;config-tab&#x27;).classList.toggle(&#x27;current&#x27;,!list);
+}
+for(const id of [&#x27;admin-link&#x27;,&#x27;admin-tab&#x27;,&#x27;config-link&#x27;,&#x27;config-tab&#x27;]){
+  get(id).onclick=()=&gt;switchPage(id.startsWith(&#x27;admin&#x27;));
+}
+switchPage(true);
+get(&#x27;admin-link&#x27;).scrollIntoView({block:&#x27;nearest&#x27;});
+const seed=[
+[&#x27;林悦&#x27;,&#x27;10028&#x27;,&#x27;询报价助手&#x27;,&#x27;关注品牌&#x27;,&#x27;询价时优先查看西门子和施耐德。&#x27;],
+[&#x27;周明&#x27;,&#x27;10032&#x27;,&#x27;补货助手&#x27;,&#x27;关注类别&#x27;,&#x27;重点关注华东仓的五金配件库存。&#x27;],
+[&#x27;林悦&#x27;,&#x27;10028&#x27;,&#x27;询报价助手&#x27;,&#x27;报价习惯&#x27;,&#x27;比较报价时，优先展示有现货的供应商。&#x27;],
+[&#x27;陈静&#x27;,&#x27;10046&#x27;,&#x27;下单智能体&#x27;,&#x27;常用操作&#x27;,&#x27;下单前核对收货地址和预计交期。&#x27;],
+[&#x27;许宁&#x27;,&#x27;10051&#x27;,&#x27;补货助手&#x27;,&#x27;报表偏好&#x27;,&#x27;按周汇总各门店的缺货商品。&#x27;],
+[&#x27;周明&#x27;,&#x27;10032&#x27;,&#x27;下单智能体&#x27;,&#x27;偏好语言&#x27;,&#x27;使用简体中文展示订单摘要。&#x27;],
+[&#x27;陈静&#x27;,&#x27;10046&#x27;,&#x27;询报价助手&#x27;,&#x27;报价习惯&#x27;,&#x27;报价单按含税单价升序排列。&#x27;],
+[&#x27;许宁&#x27;,&#x27;10051&#x27;,&#x27;询报价助手&#x27;,&#x27;关注品牌&#x27;,&#x27;采购照明设备时优先查看飞利浦。&#x27;]
+];
+const profiles = {
+  &#x27;10028&#x27;: [&#x27;采购专员&#x27;, &#x27;13800000001&#x27;],
+  &#x27;10032&#x27;: [&#x27;仓库主管&#x27;, &#x27;13800000002&#x27;],
+  &#x27;10046&#x27;: [&#x27;采购主管&#x27;, &#x27;13800000003&#x27;],
+  &#x27;10051&#x27;: [&#x27;运营专员&#x27;, &#x27;13800000004&#x27;]
+};
+function profile(record) {
+  return profiles[record.user] || [record.role || &#x27;未设置&#x27;, record.account || record.user];
+}
+const storageKey=&#x27;agent-memory-admin-demo1&#x27;;
+function timestamp(date){return new Date(date-date.getTimezoneOffset()*60000).toISOString().slice(0,19).replace(&#x27;T&#x27;,&#x27; &#x27;)}
+let records=seed.map(([name,user,agent,type,text],i)=&gt;{
+ const updated=timestamp(new Date(Date.now()-i*35640000));
+ return {name,user,agent,type,text,updated,created:updated,id:&#x27;M00&#x27;+(i+1)};
+});
+try{records=JSON.parse(localStorage.getItem(storageKey))??records}catch{}
+const agent=get(&#x27;agent-filter&#x27;),start=get(&#x27;from-date&#x27;),end=get(&#x27;to-date&#x27;),query=get(&#x27;keyword&#x27;);
+for(const name of new Set(seed.map(row=&gt;row[2])))agent.add(new Option(name,name));
+const dialog=get(&#x27;record-dialog&#x27;),type=get(&#x27;record-type&#x27;),content=get(&#x27;record-text&#x27;);
+let selected,mode;
+function openRecord(record,action){
+ selected=record;mode=action;
+ get(&#x27;record-title&#x27;).textContent=action+&#x27;用户记忆&#x27;;
+ get(&#x27;metadata&#x27;).textContent=[profile(record).join(&#x27; · &#x27;)+&#x27; · &#x27;+record.agent,&#x27;记忆 ID　&#x27;+record.id,&#x27;创建时间　&#x27;+record.created,&#x27;更新时间　&#x27;+record.updated,action===&#x27;删除&#x27;?&#x27;确认删除这条记忆？删除后无法恢复。&#x27;:&#x27;&#x27;].join(&#x27;\n&#x27;);
+ type.value=record.type;content.value=record.text;
+ type.readOnly=content.readOnly=action!==&#x27;编辑&#x27;;
+ get(&#x27;dismiss&#x27;).textContent=action===&#x27;查看&#x27;?&#x27;关闭&#x27;:&#x27;取消&#x27;;
+ get(&#x27;apply&#x27;).hidden=action===&#x27;查看&#x27;;
+ get(&#x27;apply&#x27;).className=action===&#x27;删除&#x27;?&#x27;danger&#x27;:&#x27;primary&#x27;;
+ get(&#x27;apply&#x27;).textContent=action===&#x27;删除&#x27;?&#x27;确认删除&#x27;:&#x27;保存&#x27;;
+ const deleting = action === &#x27;删除&#x27;;
+ dialog.classList.toggle(&#x27;delete-confirm&#x27;, deleting);
+ if (deleting) get(&#x27;record-title&#x27;).textContent = &#x27;确认删除&#x27;;
+ for (const field of [type,content]) {
+   field.parentElement.hidden = deleting;
+   field.setCustomValidity(&#x27;&#x27;);
+ }
+ if (deleting) get(&#x27;metadata&#x27;).textContent = &#x27;确认删除这条记忆？删除后无法恢复。&#x27;;
+ dialog.showModal();
+}
+for (const field of [start,end]) {
+  field.onclick = () =&gt; field.showPicker?.();
+}
+get(&#x27;calendar-open&#x27;).onclick = () =&gt; {
+  const field = start.value &amp;&amp; !end.value ? end : start;
+  field.focus();
+  field.showPicker?.();
+};
+function render() {
+  for (const field of [start,end]) field.parentElement.classList.toggle(&#x27;filled&#x27;,Boolean(field.value));
+  const rows = get(&#x27;rows&#x27;);
+  rows.replaceChildren();
+  const word = query.value.trim().toLowerCase();
+  if (start.value &amp;&amp; end.value &amp;&amp; start.value &gt; end.value) {
+    get(&#x27;result&#x27;).textContent = &#x27;开始日期不能晚于结束日期&#x27;;
+    return;
+  }
+  const groups = new Map();
+  for (const record of records) {
+    const day = record.updated.slice(0, 10);
+    if (agent.value &amp;&amp; agent.value !== record.agent) continue;
+    if (start.value &amp;&amp; day &lt; start.value || end.value &amp;&amp; day &gt; end.value) continue;
+    const values = [...profile(record), record.agent, record.type, record.text, record.id, record.name, record.user];
+    if (!values.some(value =&gt; String(value).toLowerCase().includes(word))) continue;
+    if (!groups.has(record.user)) groups.set(record.user, []);
+    groups.get(record.user).push(record);
+  }
+  for (const group of groups.values()) {
+    group.forEach((record, index) =&gt; {
+      const row = rows.insertRow();
+      if (index === 0) {
+        row.className = &#x27;account-start&#x27;;
+        for (const value of profile(record)) {
+          const cell = row.insertCell();
+          cell.rowSpan = group.length;
+          cell.className = &#x27;identity&#x27;;
+          cell.textContent = value;
+        }
+      }
+      row.insertCell().textContent = record.agent;
+      row.insertCell().textContent = record.type;
+      const copy = row.insertCell();
+      copy.className = &#x27;memory-copy&#x27;;
+      copy.textContent = record.text;
+      row.insertCell().textContent = record.updated;
+      const actions = row.insertCell();
+      for (const label of [&#x27;查看&#x27;, &#x27;编辑&#x27;, &#x27;删除&#x27;]) {
+        const button = document.createElement(&#x27;button&#x27;);
+        button.textContent = label;
+        if (label === &#x27;删除&#x27;) button.className = &#x27;danger&#x27;;
+        button.onclick = () =&gt; openRecord(record, label);
+        actions.append(button);
+      }
+    });
+  }
+  get(&#x27;result&#x27;).textContent = rows.rows.length
+    ? &#x27;共 &#x27; + groups.size + &#x27; 个账号 · &#x27; + rows.rows.length + &#x27; 条记忆&#x27;
+    : &#x27;暂无匹配的用户记忆&#x27;;
+}
+get(&#x27;dismiss&#x27;).onclick=()=&gt;dialog.close();
+get(&#x27;record-form&#x27;).onsubmit=event=&gt;{
+ event.preventDefault();
+ if(mode===&#x27;查看&#x27;)return;
+ if(mode===&#x27;编辑&#x27;){
+  for(const field of [type,content]){
+   if(!field.value.trim()){field.setCustomValidity(&#x27;请填写有效内容&#x27;);field.reportValidity();return}
+  }
+  Object.assign(selected,{type:type.value.trim(),text:content.value.trim(),updated:timestamp(new Date())});
+  records.sort((a,b)=&gt;b.updated.localeCompare(a.updated));
+ }else records=records.filter(item=&gt;item!==selected);
+ dialog.close();render();
+ try{localStorage.setItem(storageKey,JSON.stringify(records))}catch{get(&#x27;result&#x27;).textContent+=&#x27; · 修改仅在本次打开期间有效&#x27;}
+};
+for(const field of [type,content])field.oninput=()=&gt;field.setCustomValidity(&#x27;&#x27;);
+get(&#x27;filters&#x27;).onsubmit=event=&gt;{event.preventDefault();render()};
+get(&#x27;filters&#x27;).onreset=()=&gt;setTimeout(render,0);
+for(const field of [agent,start,end,query])field.oninput=render;
+render();
+})();
+&lt;/script&gt;
+&lt;/div&gt;
+&lt;script&gt;
+(()=&gt;{const r=document.getElementById(&#x27;agent-memory-dark&#x27;),master=r.querySelector(&#x27;#dark-enabled&#x27;),auto=r.querySelector(&#x27;#dark-auto&#x27;),daily=r.querySelector(&#x27;#dark-daily&#x27;),checks=[...r.querySelectorAll(&#x27;.choices input&#x27;)],status=r.querySelector(&#x27;#dark-status&#x27;);let page=&#x27;memory&#x27;;const other=r.querySelector(&#x27;[value=remember]&#x27;);
+const types=r.querySelector(&#x27;#types-json&#x27;);
+const error=r.querySelector(&#x27;#json-error&#x27;);
+function validateTypes(){
+  let message=&#x27;&#x27;;
+  if(other.checked &amp;&amp; !other.disabled){
+    try{
+      const values=JSON.parse(types.value);
+      if(!Array.isArray(values)||!values.length||!values.every(v=&gt;typeof v===&#x27;string&#x27;&amp;&amp;v.trim())){
+        message=&#x27;请填写至少一个非空类型名称，例如 [&quot;报价习惯&quot;]。&#x27;;
+      }else if(new Set(values.map(v=&gt;v.trim())).size!==values.length){
+        message=&#x27;类型名称重复，请修改。&#x27;;
+      }
+    }catch{
+      message=&#x27;JSON 格式有误，请用英文双引号和逗号，例如 [&quot;报价习惯&quot;, &quot;常用操作&quot;]。&#x27;;
+    }
+  }
+  error.textContent=message;
+  types.setAttribute(&#x27;aria-invalid&#x27;,String(Boolean(message)));
+  return !message;
+}
+types.addEventListener(&#x27;input&#x27;,()=&gt;{
+  status.textContent=&#x27;有未保存的修改&#x27;;
+  status.classList.remove(&#x27;error&#x27;);
+  validateTypes();
+});
+function sync(){
+  r.querySelector(&#x27;#type-editor&#x27;).hidden=!other.checked;
+  types.disabled=!master.checked||!auto.checked||!other.checked;
+  auto.disabled=daily.disabled=!master.checked;checks.forEach(c=&gt;c.disabled=!master.checked||!auto.checked);r.querySelector(&#x27;#dark-auto-row&#x27;).classList.toggle(&#x27;disabled&#x27;,!master.checked);r.querySelector(&#x27;#dark-daily-row&#x27;).classList.toggle(&#x27;disabled&#x27;,!master.checked);r.querySelector(&#x27;#dark-fields-row&#x27;).classList.toggle(&#x27;disabled&#x27;,!master.checked||!auto.checked);validateTypes()}function show(p){page=p;r.querySelector(&#x27;#dark-memory&#x27;).hidden=p!==&#x27;memory&#x27;;r.querySelector(&#x27;#dark-basic&#x27;).hidden=p!==&#x27;basic&#x27;;r.querySelectorAll(&#x27;[data-page]&#x27;).forEach(b=&gt;{b.classList.toggle(&#x27;active&#x27;,b.dataset.page===p);if(b.dataset.page===p)b.setAttribute(&#x27;aria-current&#x27;,&#x27;page&#x27;);else b.removeAttribute(&#x27;aria-current&#x27;)})}r.querySelectorAll(&#x27;[data-page]&#x27;).forEach(b=&gt;b.addEventListener(&#x27;click&#x27;,()=&gt;show(b.dataset.page)));r.querySelectorAll(&#x27;input&#x27;).forEach(c=&gt;c.addEventListener(&#x27;change&#x27;,()=&gt;{sync();status.classList.remove(&#x27;error&#x27;);status.textContent=&#x27;有未保存的修改&#x27;}));r.querySelector(&#x27;#dark-save&#x27;).addEventListener(&#x27;click&#x27;,()=&gt;{if(!validateTypes()){show(&#x27;memory&#x27;);types.focus();return}if(master.checked&amp;&amp;auto.checked&amp;&amp;!checks.some(c=&gt;c.checked)){show(&#x27;memory&#x27;);status.classList.add(&#x27;error&#x27;);status.textContent=&#x27;请至少选择一种允许记录的信息。&#x27;;return}status.classList.remove(&#x27;error&#x27;);status.textContent=&#x27;配置已保存（原型演示，未连接真实后台）&#x27;});sync()})();
+&lt;/script&gt;&lt;/div&gt;&lt;/html&gt;"></iframe>
+<script>
+function displayView(){
+ const view=location.hash==='#dark'?'dark':'light';
+ document.body.classList.toggle('dark',view==='dark');
+ for(const button of document.querySelectorAll('header button')){
+   const active=button.dataset.view===view;
+   button.setAttribute('aria-pressed',String(active));
+   document.getElementById(button.dataset.view).hidden=!active;
+ }
+}
+for(const button of document.querySelectorAll('header button')){
+ button.onclick=()=>{location.hash=button.dataset.view;displayView()};
+}
+window.addEventListener('hashchange',displayView);
+displayView();
+</script></html>
